@@ -40,4 +40,9 @@ public class User
     public void setAccountList(List<Account> accountList) {
         this.accountList = accountList;
     }
+
+    @Override
+    public String toString() {
+        return "ID: " + getId() + " | Login: " + getLogin() + "\nАккаунты: " + (getAccountList().size() > 0 ? getAccountList() : "Нет");
+    }
 }

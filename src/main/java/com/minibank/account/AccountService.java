@@ -21,15 +21,16 @@ public class AccountService
         this.accountProperties = accountProperties;
     }
 
-    public void createAccount(int userId) {
+    public boolean createAccount(int userId) {
         User user = userService.getUserId(userId);
         if (user == null) {
-            return;
+            return false;
         }
-        Account account = new Account(nextId, userId, 0);
+        Account account = new Account(nextId, userId, accountProperties.getDefaultAmount());
         user.getAccountList().add(account);
         accountMap.put(nextId, account);
         nextId++;
+        return true;
     }
 
     public Account getAccountById(int id) {
@@ -45,54 +46,63 @@ public class AccountService
         }
     }
 
-    public void deposit(int id,
+    public boolean deposit(int id,
                         int deposit) {
         if (accountMap.containsKey(id)) {
             if (deposit > 0) {
                 accountMap.get(id).setMoneyAmount(accountMap.get(id).getMoneyAmount() + deposit);
+                return true;
             }
         }
+        return false;
     }
 
-    public void withdraw(int id,
+    public boolean withdraw(int id,
                          int withdraw) {
         if (accountMap.containsKey(id)) {
             if (withdraw > 0) {
                 if (accountMap.get(id).getMoneyAmount() >= withdraw) {
                     accountMap.get(id).setMoneyAmount(accountMap.get(id).getMoneyAmount() - withdraw);
+                    return true;
                 }
             }
         }
+        return false;
     }
 
-    public void transfer(int senderAccountId,
+    public boolean transfer(int senderAccountId,
                          int receiverAccountId,
                          int amount) {
         if (accountMap.containsKey(senderAccountId) && accountMap.containsKey(receiverAccountId)) {
             if (amount > 0) {
                 if (accountMap.get(senderAccountId).getMoneyAmount() >= amount) {
-                    if (accountMap.get(senderAccountId).getUserId() == accountMap.get(receiverAccountId).getUserId()) {
-                        accountMap.get(senderAccountId).setMoneyAmount(accountMap.get(senderAccountId).getMoneyAmount() - amount);
-                        accountMap.get(receiverAccountId).setMoneyAmount(accountMap.get(receiverAccountId).getMoneyAmount() + amount);
-                    } else {
-                        int receivedAmount = (int) (amount * (1 - accountProperties.getTransferCommission()));
-                        accountMap.get(senderAccountId).setMoneyAmount(accountMap.get(senderAccountId).getMoneyAmount() - amount);
-                        accountMap.get(receiverAccountId).setMoneyAmount(accountMap.get(receiverAccountId).getMoneyAmount() + receivedAmount);
+                    if(senderAccountId != receiverAccountId) {
+                        if (accountMap.get(senderAccountId).getUserId() == accountMap.get(receiverAccountId).getUserId()) {
+                            accountMap.get(senderAccountId).setMoneyAmount(accountMap.get(senderAccountId).getMoneyAmount() - amount);
+                            accountMap.get(receiverAccountId).setMoneyAmount(accountMap.get(receiverAccountId).getMoneyAmount() + amount);
+                            return true;
+                        } else {
+                            int receivedAmount = (int) (amount * (1 - accountProperties.getTransferCommission()));
+                            accountMap.get(senderAccountId).setMoneyAmount(accountMap.get(senderAccountId).getMoneyAmount() - amount);
+                            accountMap.get(receiverAccountId).setMoneyAmount(accountMap.get(receiverAccountId).getMoneyAmount() + receivedAmount);
+                            return true;
+                        }
                     }
                 }
             }
         }
+        return false;
     }
 
-    public void closeAccount(int accountId) {
+    public boolean closeAccount(int accountId) {
         Account account = getAccountById(accountId);
         if(account == null) {
-            return;
+            return false;
         }
         User user = userService.getUserId(account.getUserId());
         List<Account> accountList = user.getAccountList();
         if (accountList.size() == 1) {
-            return;
+            return false;
         }
         Account minAccount = null;
         for (int i = 0; i < accountList.size(); i++) {
@@ -108,5 +118,6 @@ public class AccountService
         minAccount.setMoneyAmount(minAccount.getMoneyAmount() + account.getMoneyAmount());
         user.getAccountList().remove(account);
         accountMap.remove(accountId);
+        return true;
     }
 }

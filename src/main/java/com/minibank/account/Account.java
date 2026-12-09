@@ -35,4 +35,9 @@ public class Account
     public void setMoneyAmount(int moneyAmount) {
         this.moneyAmount = moneyAmount;
     }
+
+    @Override
+    public String toString() {
+        return "\n\tID: " + getId() + "\n\t\tUser ID: " + getUserId() + "\n\t\tBalance: " + getMoneyAmount() + "₽";
+    }
 }

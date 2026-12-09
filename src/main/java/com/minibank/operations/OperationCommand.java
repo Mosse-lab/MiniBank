@@ -1,4 +1,6 @@
 package com.minibank.operations;
 
-public class OperationCommand {
+public interface OperationCommand
+{
+    void execute();
 }
