@@ -1,7 +1,6 @@
 package com.minibank.account;
 
-public class Account
-{
+public class Account {
     private int id;
     private int userId;
     private int moneyAmount;    //текущий баланс

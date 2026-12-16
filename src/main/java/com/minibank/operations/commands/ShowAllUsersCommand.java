@@ -8,8 +8,7 @@ import org.springframework.stereotype.Component;
 import java.util.Collection;
 
 @Component
-public class ShowAllUsersCommand implements OperationCommand
-{
+public class ShowAllUsersCommand implements OperationCommand {
     private final UserService userService;
 
     public ShowAllUsersCommand(UserService userService) {

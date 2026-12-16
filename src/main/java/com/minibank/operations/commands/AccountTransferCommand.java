@@ -6,8 +6,7 @@ import com.minibank.operations.OperationCommand;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AccountTransferCommand implements OperationCommand
-{
+public class AccountTransferCommand implements OperationCommand {
     private final ConsoleInput consoleInput;
     private final AccountService accountService;
 

@@ -6,8 +6,7 @@ import com.minibank.user.UserService;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserCreateCommand implements OperationCommand
-{
+public class UserCreateCommand implements OperationCommand {
     private final UserService userService;
     private final ConsoleInput consoleInput;
 

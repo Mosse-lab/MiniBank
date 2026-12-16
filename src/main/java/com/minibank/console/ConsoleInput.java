@@ -6,8 +6,7 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 @Component
-public class ConsoleInput
-{
+public class ConsoleInput {
     private Scanner scanner;
 
     public ConsoleInput() {

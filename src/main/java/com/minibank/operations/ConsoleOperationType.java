@@ -1,7 +1,6 @@
 package com.minibank.operations;
 
-public enum ConsoleOperationType
-{
+public enum ConsoleOperationType {
     USER_CREATE,
     SHOW_ALL_USERS,
     ACCOUNT_CREATE,

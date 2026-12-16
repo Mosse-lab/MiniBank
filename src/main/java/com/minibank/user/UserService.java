@@ -8,8 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Component
-public class UserService
-{
+public class UserService {
     private Map<Integer, User> userMap = new HashMap<>();
     private int nextId = 1;
 

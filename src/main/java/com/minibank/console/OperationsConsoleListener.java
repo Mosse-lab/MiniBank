@@ -5,10 +5,7 @@ import com.minibank.operations.OperationCommand;
 import com.minibank.operations.commands.*;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 @Component
 public class OperationsConsoleListener {
@@ -59,17 +56,9 @@ public class OperationsConsoleListener {
     }
 
     public void showCommands() {
-        System.out.println("Доступные команды:\n" +
-                "\n" +
-                "USER_CREATE       - создать пользователя\n" +
-                "SHOW_ALL_USERS    - показать всех пользователей\n" +
-                "ACCOUNT_CREATE    - создать банковский счёт\n" +
-                "ACCOUNT_DEPOSIT   - пополнить счёт\n" +
-                "ACCOUNT_WITHDRAW  - снять деньги со счёта\n" +
-                "ACCOUNT_TRANSFER  - перевести деньги между счетами\n" +
-                "ACCOUNT_CLOSE     - закрыть счёт\n" +
-                "EXIT              - выйти из приложения\n" +
-                "\n" +
-                "Введите команду:");
+        List<ConsoleOperationType> operations = new ArrayList<>(Arrays.asList(ConsoleOperationType.values()));
+        for(ConsoleOperationType operation : operations) {
+            System.out.println(operation);
+        }
     }
 }

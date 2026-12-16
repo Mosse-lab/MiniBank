@@ -5,8 +5,7 @@ import com.minibank.account.Account;
 import java.util.ArrayList;
 import java.util.List;
 
-public class User
-{
+public class User {
     private String login;
     private int id;
     private List<Account> accountList = new ArrayList<>();      //список счетов
